@@ -1,5 +1,5 @@
 #<Script Title/function>
-#blah blah blah bleh bleh bleh bluh bluh bluh
+
 #Pygame Imports
 import pygame
 from pygame.locals import *
