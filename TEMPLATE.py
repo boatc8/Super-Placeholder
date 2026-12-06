@@ -17,7 +17,7 @@ import sys
 
 pygame.init()
 
-w = pygame.display.set_mode((1920, 1080), pygame.FULLSCREEN)
+w = pygame.display.set_mode((500,500), pygame.RESIZEABLE)
 pygame.display.set_caption("Pygame Project")
 
 run = True
