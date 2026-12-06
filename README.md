@@ -8,4 +8,4 @@ Current project members (please add people as they want to be listed, I dont kno
 (add here)
 
 ## Public Service Announcement
-If you want to disable the AI-generated commit messages, go to https://github.com/settings/copilot/features and disable "Copilot-generated commit messages."
+If you want to disable the AI-generated commit messages, go to https://github.com/settings/copilot/features and disable "Copilot-generated commit messages", as well as (and I cant beleive they hide this from us) "Allow GitHub to use my data for AI model training."
