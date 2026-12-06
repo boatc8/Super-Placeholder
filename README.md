@@ -6,3 +6,6 @@ Current project members (please add people as they want to be listed, I dont kno
 - Sam C, Programming
 
 (add here)
+
+## Public Service Announcement
+If you want to disable the AI-generated commit messages, go to https://github.com/settings/copilot/features and disable "Copilot-generated commit messages."
