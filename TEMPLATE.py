@@ -28,7 +28,7 @@ while run:
 
     #blits
 
-    #inputs
+    #inputs2
 
     for event in pygame.event.get():
 
