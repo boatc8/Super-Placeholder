@@ -22,9 +22,6 @@ pygame.display.set_caption("Pygame Project")
 
 #images
 
-image_raw = pygame.image.load("assets/textures/rev.jpg").convert()
-image = pygame.transform.scale(image_raw,(500,500))
-
 #loop init
 
 run = True
@@ -34,8 +31,6 @@ while run:
     #game loop
 
     #blits
-
-    w.blit(image,(0,0))
 
     #inputs
 
