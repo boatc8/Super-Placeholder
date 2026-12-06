@@ -38,8 +38,13 @@ while run:
             run = False
 
         if event.type == pygame.KEYDOWN:
+
+            #escape quit (changeable)
+
             if event.key == pygame.K_ESCAPE:
                 run = False
+
+            #other key inputs
 
         #other inputs
     
