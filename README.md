@@ -6,5 +6,3 @@ Current project members (please add people as they want to be listed, I dont kno
 - Sam C, Programming
 
 (add here)
-
-![Rev](assets/textures/rev.jpg)
