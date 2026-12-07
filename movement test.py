@@ -10,9 +10,10 @@ import random
 
 #variables
 
-scroll_pos = (0,0)
-screen_size = (16,16)
-res = (512,512)
+fps = 24
+scroll_pos = [0,0]
+screen_size = [16,16]
+res = [512,512]
 
 #classes
 
@@ -64,8 +65,8 @@ image_urls = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in imag
 #map generation
 
 map = []
-for y in range(20):
-    for x in range(20):
+for y in range(64):
+    for x in range(64):
         id = random.choice(range(len(image_urls)))
         map.append(tile(id,(x,y),32))
 
@@ -73,9 +74,12 @@ for y in range(20):
 
 run = True
 while run:
-    pygame.time.delay(60)
+    time_delay = 1000//fps
+    pygame.time.delay(time_delay)
 
     #game loop
+
+    w.fill((0,0,0))
 
     update_all()
 
