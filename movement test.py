@@ -4,6 +4,7 @@
 import pygame
 from pygame.locals import *
 import sys
+import random
 
 #other imports
 
@@ -22,8 +23,15 @@ pygame.display.set_caption("Pygame Project")
 
 #images
 
-image_raw = pygame.image.load("assets/textures/rev.jpg").convert()
-image = pygame.transform.scale(image_raw,(50,50))
+image_raw1 = pygame.image.load("assets/textures/don't ask.jpg").convert()
+image1 = pygame.transform.scale(image_raw1,(50,50))
+image_raw2 = pygame.image.load("assets/textures/rev.jpg").convert()
+image2 = pygame.transform.scale(image_raw2,(50,50))
+image_raw3 = pygame.image.load("assets/textures/shrek placeholder.jpg").convert()
+image3 = pygame.transform.scale(image_raw3,(50,50))
+image_raw4 = pygame.image.load("assets/textures/very smart kid.webp").convert()
+image4 = pygame.transform.scale(image_raw4,(50,50))
+backgroundlist = [image1,image2,image3,image4]
 #loop init
 
 run = True
@@ -33,7 +41,8 @@ while run:
     #game loop
     for i in range(10):
         for x in range(10):
-            w.blit(image,(50*x,i * 50))
+            tiles = random.randint(0,3)
+            w.blit(backgroundlist[tiles],(50*x,i * 50))
 
 
 
