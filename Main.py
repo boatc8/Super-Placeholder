@@ -4,16 +4,29 @@ import sys
 
 pygame.init()
 
+#resolution config
+
 res = list(pygame.display.get_desktop_sizes()[0])
-res_bool = input("Proceed with current resolution:"  + str(res) + "?(y/n) ")
-if res_bool == "n":
-    res[0] = int(input("Custom x res: "))
-    res[1] = int(input("Custom y res: "))
+
+#developer mode
+
+dev_mode = input("\nPress Enter ")
+
+if dev_mode:
+    dev_labels = ["x_size: ","y_size: "]
+    dev_settings = [500,500]
+    print("\nDev Mode")
+    for i in range(len(dev_settings)):
+        print(dev_labels[i] + str(dev_settings[i]))
+    proceed = input("\nProceed with current Settings(y/n)? ")
+    if proceed == "n":
+        for i in range(len(dev_labels)):
+            dev_settings[i] = int(input(dev_labels[i]))
+    else:
+        res = (dev_settings[:2])
 
 w = pygame.display.set_mode(res)
-pygame.display.set_caption("Pygame Project")
-
-image = pygame.image.load("assets/textures/rev.jpg")
+pygame.display.set_caption("Awaiting Title")
 
 run = True
 while run:
