@@ -22,7 +22,7 @@ pygame.display.set_caption("Pygame Project")
 
 #images
 
-image_raw = pygame.image.load("assets/textures/rev.jpg").convert()
+image_raw = pygame.image.load("assets/textures/very smart kid.webp").convert()
 image = pygame.transform.scale(image_raw,(50,50))
 #loop init
 
