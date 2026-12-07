@@ -4,7 +4,8 @@ import sys
 
 pygame.init()
 
-
+res = (pygame.display.get_desktop_sizes()[0])
+input("Proceed with current resolution:"  + str(res) + "?")
 
 w = pygame.display.set_mode((500,500))
 pygame.display.set_caption("Pygame Project")
