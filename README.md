@@ -3,6 +3,7 @@ Hello everyone! This will be the GitHub repo for the project. Feel free to add a
 
 Current project members (please add people as they want to be listed, I dont know anyone's prefrences):
 
+-Frankie H, Project Leader & Asset Artist
 - Sam C, Programming
 - Bennett O, Programming
 
