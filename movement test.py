@@ -23,13 +23,13 @@ pygame.display.set_caption("Pygame Project")
 
 #images
 
-image_raw1 = pygame.image.load("assets/textures/don't ask.jpg").convert()
+image_raw1 = pygame.image.load("assets/textures/TileSets/SnowyMountainGround.png").convert()
 image1 = pygame.transform.scale(image_raw1,(50,50))
-image_raw2 = pygame.image.load("assets/textures/rev.jpg").convert()
+image_raw2 = pygame.image.load("assets/textures/TileSets/RegSand.png").convert()
 image2 = pygame.transform.scale(image_raw2,(50,50))
-image_raw3 = pygame.image.load("assets/textures/shrek placeholder.jpg").convert()
+image_raw3 = pygame.image.load("assets/textures/TileSets/DirtPathMountain.png").convert()
 image3 = pygame.transform.scale(image_raw3,(50,50))
-image_raw4 = pygame.image.load("assets/textures/very smart kid.webp").convert()
+image_raw4 = pygame.image.load("assets/textures/TileSets/AbandonedTownRoad.png").convert()
 image4 = pygame.transform.scale(image_raw4,(50,50))
 backgroundlist = [image1,image2,image3,image4]
 
