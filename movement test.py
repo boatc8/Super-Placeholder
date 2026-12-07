@@ -33,7 +33,10 @@ image_raw4 = pygame.image.load("assets/textures/very smart kid.webp").convert()
 image4 = pygame.transform.scale(image_raw4,(50,50))
 backgroundlist = [image1,image2,image3,image4]
 
-tiles = [(tuple(random.choice(backgroundlist),(x,y)) for x in range(10)) for y in range(10)]
+tiles = []
+for y in range(10):
+    for x in range(10):
+        tiles.append(tuple([random.choice(backgroundlist),(x*50,y*50)]))
 
 #loop init
 
