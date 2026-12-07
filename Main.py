@@ -12,7 +12,7 @@ res = list(pygame.display.get_desktop_sizes()[0])
 
 dev_mode = input("\nPress Enter ")
 
-if dev_mode:
+if dev_mode == "d":
     dev_labels = ["x_size: ","y_size: "]
     dev_settings = [500,500]
     print("\nDev Mode")
