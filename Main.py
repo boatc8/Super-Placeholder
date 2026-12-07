@@ -28,9 +28,13 @@ if dev_mode:
 w = pygame.display.set_mode(res)
 pygame.display.set_caption("Awaiting Title")
 
+#loop
+
 run = True
 while run:
     pygame.time.delay(60)
+
+    #inputs
 
     for event in pygame.event.get():
 
