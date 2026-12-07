@@ -32,6 +32,9 @@ image3 = pygame.transform.scale(image_raw3,(50,50))
 image_raw4 = pygame.image.load("assets/textures/very smart kid.webp").convert()
 image4 = pygame.transform.scale(image_raw4,(50,50))
 backgroundlist = [image1,image2,image3,image4]
+
+tiles = [(tuple(random.choice(backgroundlist),(x,y)) for x in range(10)) for y in range(10)]
+
 #loop init
 
 run = True
@@ -39,12 +42,9 @@ while run:
     pygame.time.delay(60)
 
     #game loop
-    for i in range(10):
-        for x in range(10):
-            tiles = random.randint(0,3)
-            w.blit(backgroundlist[tiles],(50*x,i * 50))
+    w.blits(tiles)
 
-
+            
 
     #blits
 
