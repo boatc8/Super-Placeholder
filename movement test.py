@@ -10,15 +10,20 @@ import random
 
 #variables
 
+scroll_pos = (0,0)
+screen_size = (16,16)
+res = (512,512)
+
 #classes
 
 class tile():
     def __init__(self,id,coord,size):
         self.id = id
         self.coord = coord
-        self.x = self.pos[0]
-        self.y = self.pos[1]
         self.size = size
+        self.onscreen_pos = ((self.coord[0]-scroll_pos[0])*self.size,(self.coord[1]-scroll_pos[1])*self.size)
+    def update(self):
+        self.onscreen_pos = ((self.coord[0]-scroll_pos[0])*self.size,(self.coord[1]-scroll_pos[1])*self.size)
 
 #methods
 
@@ -28,12 +33,18 @@ def load_image(url="",scale=(32,32),transparent=False):
     else:
         return(pygame.transform.scale(pygame.image.load(url).convert(),scale))
 
+def draw_tiles(tiles):
+    w.blits([(image_urls[i.id],i.onscreen_pos) for i in tiles])
+
+def update_all():
+    for i in map:
+        i.update()
 
 #pygame init
 
 pygame.init()
 
-w = pygame.display.set_mode((512,512))
+w = pygame.display.set_mode(res)
 pygame.display.set_caption("Pygame Project")
 
 #images
@@ -48,14 +59,14 @@ image_names = ["AbandonedTownRoad.png",
                "SnowyMountainGround.png",
                "watermove.png"]
 
-image_ids = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in image_names]
+image_urls = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in image_names]
 
 #map generation
 
 map = []
 for y in range(20):
     for x in range(20):
-        id = random.choice(image_ids)
+        id = random.choice(range(len(image_urls)))
         map.append(tile(id,(x,y),32))
 
 #loop init
@@ -66,11 +77,13 @@ while run:
 
     #game loop
 
-    w.blits(tiles)
+    update_all()
 
-            
+    tiles = [i for i in map if i.onscreen_pos[0] < res[0] and i.onscreen_pos[0] >= 0 and i.onscreen_pos[1] < res[1] and i.onscreen_pos[1] >= 0]
 
     #blits
+
+    draw_tiles(tiles)
 
     #inputs
 
