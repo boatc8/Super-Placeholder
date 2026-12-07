@@ -4,10 +4,13 @@ import sys
 
 pygame.init()
 
-res = (pygame.display.get_desktop_sizes()[0])
-input("Proceed with current resolution:"  + str(res) + "?(y/n) ")
+res = list(pygame.display.get_desktop_sizes()[0])
+res_bool = input("Proceed with current resolution:"  + str(res) + "?(y/n) ")
+if res_bool == "n":
+    res[0] = int(input("Custom x res: "))
+    res[1] = int(input("Custom y res: "))
 
-w = pygame.display.set_mode((500,500))
+w = pygame.display.set_mode(res)
 pygame.display.set_caption("Pygame Project")
 
 image = pygame.image.load("assets/textures/rev.jpg")
