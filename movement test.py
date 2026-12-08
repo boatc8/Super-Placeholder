@@ -4,9 +4,8 @@
 import pygame
 from pygame.locals import *
 import sys
-import random
 
-#other imports
+import random
 
 #variables
 
@@ -51,14 +50,15 @@ pygame.display.set_caption("Pygame Project")
 #images
 
 image_names = ["AbandonedTownRoad.png",
-               "cactuswithflower.png",
+               #"cactuswithflower.png",
                "DirtPathMountain.png",
-               "DoorPrototype.png",
+               #"DoorPrototype.png",
                "RainOverlay.png",
                "RegSand.png",
                "SandyGrass.png",
                "SnowyMountainGround.png",
-               "watermove.png"]
+               #"watermove.png"
+               ]
 
 image_urls = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in image_names]
 
