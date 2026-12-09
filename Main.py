@@ -2,7 +2,13 @@ import pygame
 from pygame.locals import *
 import sys
 
+import time
+
+start = time.perf_counter()
+
 pygame.init()
+
+end = time.perf_counter()
 
 #resolution config
 
@@ -13,11 +19,24 @@ res = list(pygame.display.get_desktop_sizes()[0])
 dev_mode = input("\nPress Enter ")
 
 if dev_mode == "d":
-    dev_labels = ["x_size: ","y_size: "]
+    stat_labels = ["Pygame init speed: "]
+    stats = [end-start]
+
+    dev_labels = ["X size: ","Y size: "]
     dev_settings = [500,500]
+
     print("\nDev Mode")
+
+    print("Stats")
+
+    for i in range(len(stats)):
+            print("\t- "+stat_labels[i] + str(stats[i]))
+
+    print("\nSettings")
+    
     for i in range(len(dev_settings)):
-        print(dev_labels[i] + str(dev_settings[i]))
+        print("\t- "+dev_labels[i] + str(dev_settings[i]))
+    
     proceed = input("\nProceed with current Settings(y/n)? ")
     if proceed == "n":
         for i in range(len(dev_labels)):
