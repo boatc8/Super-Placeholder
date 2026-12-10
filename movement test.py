@@ -12,7 +12,14 @@ import random
 fps = 24
 scroll_pos = [0,0]
 screen_size = [16,16]
-res = [512,512]
+res = [480,480]
+center = [i/2 for i in res]
+
+#Keybinds
+up_key = pygame.K_UP
+down_key = pygame.K_DOWN
+right_key = pygame.K_RIGHT
+left_key = pygame.K_LEFT
 
 #classes
 
@@ -62,6 +69,8 @@ image_names = ["AbandonedTownRoad.png",
 
 image_urls = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in image_names]
 
+player_image = load_image("assets/textures/placeholders/rev.jpg",(32,32),False)
+
 #map generation
 
 map = []
@@ -85,9 +94,13 @@ while run:
 
     tiles = [i for i in map if i.onscreen_pos[0] < res[0] and i.onscreen_pos[0] >= 0 and i.onscreen_pos[1] < res[1] and i.onscreen_pos[1] >= 0]
 
+    print(scroll_pos)
+
     #blits
 
     draw_tiles(tiles)
+
+    w.blit(player_image,[i-16 for i in center])
 
     #inputs
 
@@ -105,7 +118,21 @@ while run:
             if event.key == pygame.K_ESCAPE:
                 run = False
 
-            #other key inputs
+            if event.key == up_key:
+                if scroll_pos[1] > 1:
+                    scroll_pos[1] -= 1
+
+            if event.key == down_key:
+                if scroll_pos[1] < 48:
+                    scroll_pos[1] += 1
+
+            if event.key == left_key:
+                if scroll_pos[0] > 1:
+                    scroll_pos[0] -= 1
+
+            if event.key == right_key:
+                if scroll_pos[0] < 48:
+                    scroll_pos[0] += 1
 
         #other inputs
     
