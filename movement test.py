@@ -11,9 +11,16 @@ import random
 
 fps = 24
 scroll_pos = [0,0]
-screen_size = [16,16]
-res = [480,480]
-center = [i/2 for i in res]
+screen_tile_res = [15,10]
+screen_res = [720,720]
+map_size = [64,64]
+
+if screen_res[1]/screen_res[0] < 2/3:
+    game_res = [screen_res[1]*3/2,screen_res[1]]
+else:
+    game_res = [screen_res[0],screen_res[0]*2/3]
+
+tile_size = game_res[0]/screen_tile_res[0]
 
 #Keybinds
 up_key = pygame.K_UP
@@ -24,34 +31,38 @@ left_key = pygame.K_LEFT
 #classes
 
 class tile():
-    def __init__(self,id,coord,size):
-        self.id = id
+    def update(self):
+        self.onscreen_coord  = ((self.coord[0]-scroll_pos[0]),(self.coord[1]-scroll_pos[1]))
+        self.onscreen_pos = [i*self.size for i in self.onscreen_coord]
+    def __init__(self,image,coord,size):
+        self.image= image 
         self.coord = coord
         self.size = size
-        self.onscreen_pos = ((self.coord[0]-scroll_pos[0])*self.size,(self.coord[1]-scroll_pos[1])*self.size)
-    def update(self):
-        self.onscreen_pos = ((self.coord[0]-scroll_pos[0])*self.size,(self.coord[1]-scroll_pos[1])*self.size)
+        self.update()
 
 #methods
 
-def load_image(url="",scale=(32,32),transparent=False):
+def load_image(url="",scale=(tile_size,tile_size),transparent=False):
     if transparent:
         return(pygame.transform.scale(pygame.image.load(url).convert_alpha(),scale))
     else:
         return(pygame.transform.scale(pygame.image.load(url).convert(),scale))
 
 def draw_tiles(tiles):
-    w.blits([(image_urls[i.id],i.onscreen_pos) for i in tiles])
+    w.blits([(i.image,i.onscreen_pos) for i in tiles])
 
 def update_all():
     for i in map:
         i.update()
 
+def point_in_rect(point,top_left,bottom_right):
+    return(point[0] >= top_left[0] and point[1] >= top_left[1] and point[0] < bottom_right[0] and point[1] < bottom_right[1])
+
 #pygame init
 
 pygame.init()
 
-w = pygame.display.set_mode(res)
+w = pygame.display.set_mode(screen_res)
 pygame.display.set_caption("Pygame Project")
 
 #images
@@ -67,17 +78,19 @@ image_names = ["AbandonedTownRoad.png",
                #"watermove.png"
                ]
 
-image_urls = [load_image("assets/textures/tiles/"+i,(32,32),False) for i in image_names]
+image_set = [load_image("assets/textures/tiles/"+i) for i in image_names]
 
-player_image = load_image("assets/textures/placeholders/rev.jpg",(32,32),False)
+player_image = load_image("assets/textures/placeholders/rev.jpg")
+
+player = tile(player_image,(7,5),tile_size)
 
 #map generation
 
 map = []
-for y in range(64):
-    for x in range(64):
-        id = random.choice(range(len(image_urls)))
-        map.append(tile(id,(x,y),32))
+for y in range(map_size[1]):
+    for x in range(map_size[0]):
+        image = random.choice(image_set)
+        map.append(tile(image,(x,y),tile_size))
 
 #loop init
 
@@ -92,15 +105,13 @@ while run:
 
     update_all()
 
-    tiles = [i for i in map if i.onscreen_pos[0] < res[0] and i.onscreen_pos[0] >= 0 and i.onscreen_pos[1] < res[1] and i.onscreen_pos[1] >= 0]
-
-    print(scroll_pos)
+    tiles = [i for i in map if point_in_rect(i.onscreen_coord,[0,0],[15,10])]
 
     #blits
 
     draw_tiles(tiles)
 
-    w.blit(player_image,[i-16 for i in center])
+    draw_tiles([player])
 
     #inputs
 
@@ -119,15 +130,15 @@ while run:
                 run = False
 
             if event.key == up_key:
-                if scroll_pos[1] > 1:
+                if scroll_pos[1] >= 1:
                     scroll_pos[1] -= 1
 
             if event.key == down_key:
-                if scroll_pos[1] < 48:
+                if scroll_pos[1] < ():
                     scroll_pos[1] += 1
 
             if event.key == left_key:
-                if scroll_pos[0] > 1:
+                if scroll_pos[0] >= 1:
                     scroll_pos[0] -= 1
 
             if event.key == right_key:

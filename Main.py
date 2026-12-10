@@ -10,7 +10,7 @@ pygame.init()
 
 end = time.perf_counter()
 
-#resolution config
+#config
 
 res = list(pygame.display.get_desktop_sizes()[0])
 
@@ -43,6 +43,8 @@ if dev_mode == "d":
             dev_settings[i] = int(input(dev_labels[i]))
     else:
         res = (dev_settings[:2])
+
+#window setup
 
 w = pygame.display.set_mode(res)
 pygame.display.set_caption("Awaiting Title")
