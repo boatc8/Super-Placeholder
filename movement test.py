@@ -134,7 +134,7 @@ while run:
                     scroll_pos[1] -= 1
 
             if event.key == down_key:
-                if scroll_pos[1] < ():
+                if scroll_pos[1] < 48:
                     scroll_pos[1] += 1
 
             if event.key == left_key:
