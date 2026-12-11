@@ -15,18 +15,14 @@ screen_tile_res = [15,10]
 screen_res = [720,720]
 map_size = [64,64]
 
+
+
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*3/2,screen_res[1]]
 else:
     game_res = [screen_res[0],screen_res[0]*2/3]
 
 tile_size = game_res[0]/screen_tile_res[0]
-
-#Keybinds
-up_key = pygame.K_UP
-down_key = pygame.K_DOWN
-right_key = pygame.K_RIGHT
-left_key = pygame.K_LEFT
 
 #classes
 
@@ -57,6 +53,22 @@ def update_all():
 
 def point_in_rect(point,top_left,bottom_right):
     return(point[0] >= top_left[0] and point[1] >= top_left[1] and point[0] < bottom_right[0] and point[1] < bottom_right[1])
+
+def move_tick(dir):
+    if dir == "up" and scroll_pos[1] > 0:
+        scroll_pos[1] -= 1
+    if dir == "down" and scroll_pos[1] < 48:
+        scroll_pos[1] += 1
+    if dir == "left" and scroll_pos[0] > 0:
+        scroll_pos[0] -= 1
+    if dir == "right" and scroll_pos[0] < 48:
+        scroll_pos[0] += 1
+
+#Keybinds
+up_key = [pygame.K_UP,0]
+down_key = [pygame.K_DOWN,0]
+right_key = [pygame.K_RIGHT,0]
+left_key = [pygame.K_LEFT,0]
 
 #pygame init
 
@@ -113,6 +125,16 @@ while run:
 
     draw_tiles([player])
 
+    #key updates
+    if up_key[1]:
+        move_tick("up")
+    if down_key[1]:
+        move_tick("down")
+    if left_key[1]:
+        move_tick("left")
+    if right_key[1]:
+        move_tick("right")
+
     #inputs
 
     for event in pygame.event.get():
@@ -129,21 +151,31 @@ while run:
             if event.key == pygame.K_ESCAPE:
                 run = False
 
-            if event.key == up_key:
-                if scroll_pos[1] >= 1:
-                    scroll_pos[1] -= 1
+            if event.key == up_key[0]:
+                up_key[1] = True
 
-            if event.key == down_key:
-                if scroll_pos[1] < 48:
-                    scroll_pos[1] += 1
+            if event.key == down_key[0]:
+                down_key[1] = True
 
-            if event.key == left_key:
-                if scroll_pos[0] >= 1:
-                    scroll_pos[0] -= 1
+            if event.key == left_key[0]:
+                left_key[1] = True
 
-            if event.key == right_key:
-                if scroll_pos[0] < 48:
-                    scroll_pos[0] += 1
+            if event.key == right_key[0]:
+                right_key[1] = True
+
+        if event.type == pygame.KEYUP:
+
+            if event.key == up_key[0]:
+                up_key[1] = False
+
+            if event.key == down_key[0]:
+                down_key[1] = False
+
+            if event.key == left_key[0]:
+                left_key[1] = False
+
+            if event.key == right_key[0]:
+                right_key[1] = False
 
         #other inputs
     
