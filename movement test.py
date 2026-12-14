@@ -15,8 +15,6 @@ screen_tile_res = [15,10]
 screen_res = [720,720]
 map_size = [64,64]
 
-
-
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*3/2,screen_res[1]]
 else:

@@ -13,6 +13,7 @@ end = time.perf_counter()
 #manual var set
 
 screen_tile_res = [15,10]
+fps = 60
 
 #changing vars
 
@@ -30,8 +31,8 @@ if dev_mode == "d":
     stat_labels = ["Pygame init speed: "]
     stats = [end-start]
 
-    dev_labels = ["X size: ","Y size: "]
-    dev_settings = [500,500]
+    dev_labels = ["X size: ","Y size: ","fps: "]
+    dev_settings = [500,500,24]
 
     print("\nDev Mode")
 
@@ -49,10 +50,11 @@ if dev_mode == "d":
     if proceed == "n":
         for i in range(len(dev_labels)):
             dev_settings[i] = int(input(dev_labels[i]))
-    else:
-        screen_res = (dev_settings[:2])
 
-#window setup
+    screen_res = (dev_settings[:2])
+    fps = dev_settings[2]
+
+#var calc
 
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*1.5,screen_res[1]]
@@ -63,6 +65,9 @@ tile_size = game_res[0]/screen_tile_res[0]
 
 topleft_buffer = [(screen_res[i]-game_res[i])/2 for i in range(2)]
 
+fps_mbuffer = int(1000/fps)
+
+#window setup
 
 w = pygame.display.set_mode(screen_res)
 pygame.display.set_caption("Awaiting Title")
@@ -73,7 +78,7 @@ pygame.draw.rect(w,(255,0,0),topleft_buffer + game_res)
 
 run = True
 while run:
-    pygame.time.delay(60)
+    pygame.time.delay(fps_mbuffer)
 
     #inputs
 
