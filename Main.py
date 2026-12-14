@@ -10,9 +10,17 @@ pygame.init()
 
 end = time.perf_counter()
 
+#manual var set
+
+screen_tile_res = [15,10]
+
+#changing vars
+
+player_coord = [0,0]
+
 #config
 
-res = list(pygame.display.get_desktop_sizes()[0])
+screen_res = list(pygame.display.get_desktop_sizes()[0])
 
 #developer mode
 
@@ -42,14 +50,26 @@ if dev_mode == "d":
         for i in range(len(dev_labels)):
             dev_settings[i] = int(input(dev_labels[i]))
     else:
-        res = (dev_settings[:2])
+        screen_res = (dev_settings[:2])
 
 #window setup
 
-w = pygame.display.set_mode(res)
+if screen_res[1]/screen_res[0] < 2/3:
+    game_res = [screen_res[1]*1.5,screen_res[1]]
+else:
+    game_res = [screen_res[0],screen_res[0]*2//3]
+
+tile_size = game_res[0]/screen_tile_res[0]
+
+topleft_buffer = [(screen_res[i]-game_res[i])/2 for i in range(2)]
+
+
+w = pygame.display.set_mode(screen_res)
 pygame.display.set_caption("Awaiting Title")
 
 #loop
+
+pygame.draw.rect(w,(255,0,0),topleft_buffer + game_res)
 
 run = True
 while run:
