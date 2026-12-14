@@ -14,6 +14,8 @@ scroll_pos = [0,0]
 screen_tile_res = [15,10]
 screen_res = [720,720]
 map_size = [64,64]
+free_center = [6,4,3,2]
+player_spawn = [0,0]
 
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*3/2,screen_res[1]]
@@ -53,14 +55,25 @@ def point_in_rect(point,top_left,bottom_right):
     return(point[0] >= top_left[0] and point[1] >= top_left[1] and point[0] < bottom_right[0] and point[1] < bottom_right[1])
 
 def move_tick(dir):
-    if dir == "up" and scroll_pos[1] > 0:
+    if dir == "up" and player.onscreen_coord[1] < free_center[1] + free_center[3]:
+        player.coord[1] -= 1
+    else:
         scroll_pos[1] -= 1
-    if dir == "down" and scroll_pos[1] < 48:
-        scroll_pos[1] += 1
-    if dir == "left" and scroll_pos[0] > 0:
+
+    if dir == "down" and player.onscreen_coord[1] > free_center[1]:
+        player.coord[1] += 1
+    else:
+        scroll_pos[1] += 1    
+
+    if dir == "left" and player.onscreen_coord[0] < free_center[0] + free_center[2]:
+        player.coord[0] -= 1
+    else:
         scroll_pos[0] -= 1
-    if dir == "right" and scroll_pos[0] < 48:
-        scroll_pos[0] += 1
+
+    if dir == "right" and player.onscreen_coord[0] > free_center[0]:
+        player.coord[0] += 1
+    else:
+        scroll_pos[0] += 1    
 
 #Keybinds
 up_key = [pygame.K_UP,0]
@@ -90,9 +103,13 @@ image_names = ["AbandonedTownRoad.png",
 
 image_set = [load_image("assets/textures/tiles/"+i) for i in image_names]
 
+#player
+
 player_image = load_image("assets/textures/placeholders/rev.jpg")
 
-player = tile(player_image,(7,5),tile_size)
+player = tile(player_image,player_coord,tile_size)
+
+player.coord = player_spawn
 
 #map generation
 

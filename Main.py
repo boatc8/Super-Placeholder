@@ -67,6 +67,10 @@ topleft_buffer = [(screen_res[i]-game_res[i])/2 for i in range(2)]
 
 fps_mbuffer = int(1000/fps)
 
+#classes
+
+#methods
+
 #window setup
 
 w = pygame.display.set_mode(screen_res)
