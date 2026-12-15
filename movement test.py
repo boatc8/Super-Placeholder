@@ -103,7 +103,7 @@ left_key = [pygame.K_LEFT,False]
 pygame.init()
 
 w = pygame.display.set_mode(screen_res)
-pygame.display.set_caption("Pygame Project")
+pygame.display.set_caption("Movement test.py")
 
 #images
 
