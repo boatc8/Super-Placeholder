@@ -14,7 +14,7 @@ speed = 0
 frame_delay = 0
 scroll_pos = [0,0]
 screen_tile_res = [15,10]
-screen_res = [720,720]
+screen_res = [720,480]
 map_size = [64,64]
 free_center = [6,4,3,2]
 player_spawn = [7,4]
@@ -24,7 +24,9 @@ if screen_res[1]/screen_res[0] < 2/3:
 else:
     game_res = [screen_res[0],screen_res[0]*2/3]
 
-tile_size = game_res[0]/screen_tile_res[0]
+tile_size = game_res[0]//screen_tile_res[0]
+
+topleft_buffer = [(screen_res[i]-game_res[i])/2 for i in range(2)]
 
 #classes
 
@@ -47,7 +49,7 @@ def load_image(url="",scale=(tile_size,tile_size),transparent=False):
         return(pygame.transform.scale(pygame.image.load(url).convert(),scale))
 
 def draw_tiles(tiles):
-    w.blits([(i.image,i.onscreen_pos) for i in tiles])
+    w.blits([(i.image,[i.onscreen_pos[j]+topleft_buffer[j] for j in range(2)]) for i in tiles])
 
 def update_all():
     for i in map:
