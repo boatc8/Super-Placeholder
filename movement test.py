@@ -107,9 +107,7 @@ image_set = [load_image("assets/textures/tiles/"+i) for i in image_names]
 
 player_image = load_image("assets/textures/placeholders/rev.jpg")
 
-player = tile(player_image,player_coord,tile_size)
-
-player.coord = player_spawn
+player = tile(player_image,player_spawn,tile_size)
 
 #map generation
 
