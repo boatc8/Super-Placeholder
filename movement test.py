@@ -10,12 +10,14 @@ import random
 #variables
 
 fps = 24
+speed = 0
+frame_delay = 0
 scroll_pos = [0,0]
 screen_tile_res = [15,10]
 screen_res = [720,720]
 map_size = [64,64]
 free_center = [6,4,3,2]
-player_spawn = [0,0]
+player_spawn = [7,4]
 
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*3/2,screen_res[1]]
@@ -31,7 +33,7 @@ class tile():
         self.onscreen_coord  = ((self.coord[0]-scroll_pos[0]),(self.coord[1]-scroll_pos[1]))
         self.onscreen_pos = [i*self.size for i in self.onscreen_coord]
     def __init__(self,image,coord,size):
-        self.image= image 
+        self.image = image 
         self.coord = coord
         self.size = size
         self.update()
@@ -50,36 +52,49 @@ def draw_tiles(tiles):
 def update_all():
     for i in map:
         i.update()
+    player.update()
 
 def point_in_rect(point,top_left,bottom_right):
     return(point[0] >= top_left[0] and point[1] >= top_left[1] and point[0] < bottom_right[0] and point[1] < bottom_right[1])
 
 def move_tick(dir):
-    if dir == "up" and player.onscreen_coord[1] < free_center[1] + free_center[3]:
-        player.coord[1] -= 1
-    else:
-        scroll_pos[1] -= 1
+    global frame_delay
 
-    if dir == "down" and player.onscreen_coord[1] > free_center[1]:
-        player.coord[1] += 1
-    else:
-        scroll_pos[1] += 1    
+    if frame_delay == 0:
+        if dir == "up":
+            if player.onscreen_coord[1] > free_center[1]:
+                player.coord[1] -= 1
+            else:
+                scroll_pos[1] -= 1
+                player.coord[1] -= 1
 
-    if dir == "left" and player.onscreen_coord[0] < free_center[0] + free_center[2]:
-        player.coord[0] -= 1
-    else:
-        scroll_pos[0] -= 1
+        elif dir == "down":
+            if player.onscreen_coord[1] < free_center[1] + free_center[3]-1:
+                player.coord[1] += 1
+            else:
+                scroll_pos[1] += 1
+                player.coord[1] += 1    
 
-    if dir == "right" and player.onscreen_coord[0] > free_center[0]:
-        player.coord[0] += 1
-    else:
-        scroll_pos[0] += 1    
+        elif dir == "left":
+            if player.onscreen_coord[0] > free_center[0]:
+                player.coord[0] -= 1
+            else:
+                scroll_pos[0] -= 1
+                player.coord[0] -= 1
+
+        elif dir == "right":
+            if player.onscreen_coord[0] < free_center[0] + free_center[2]-1:
+                player.coord[0] += 1
+            else:
+                scroll_pos[0] += 1
+                player.coord[0] += 1
+        frame_delay = speed
 
 #Keybinds
-up_key = [pygame.K_UP,0]
-down_key = [pygame.K_DOWN,0]
-right_key = [pygame.K_RIGHT,0]
-left_key = [pygame.K_LEFT,0]
+up_key = [pygame.K_UP,False]
+down_key = [pygame.K_DOWN,False]
+right_key = [pygame.K_RIGHT,False]
+left_key = [pygame.K_LEFT,False]
 
 #pygame init
 
@@ -123,6 +138,9 @@ run = True
 while run:
     time_delay = 1000//fps
     pygame.time.delay(time_delay)
+
+    if frame_delay:
+        frame_delay -= 1
 
     #game loop
 
