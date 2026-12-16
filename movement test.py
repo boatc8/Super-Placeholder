@@ -10,13 +10,12 @@ import random
 #variables
 
 fps = 24
-speed = 0
+speed = 8
 frame_delay = 0
 scroll_pos = [0,0]
 screen_tile_res = [15,10]
 screen_res = [720,480]
 map_size = [64,64]
-free_center = [6,4,3,2]
 player_spawn = [7,4]
 
 if screen_res[1]/screen_res[0] < 2/3:
@@ -64,32 +63,17 @@ def move_tick(dir):
 
     if frame_delay == 0:
         if dir == "up":
-            if player.onscreen_coord[1] > free_center[1]:
-                player.coord[1] -= 1
-            else:
-                scroll_pos[1] -= 1
-                player.coord[1] -= 1
-
+            scroll_pos[1] -= 1
+            player.coord[1] -= 1
         elif dir == "down":
-            if player.onscreen_coord[1] < free_center[1] + free_center[3]-1:
-                player.coord[1] += 1
-            else:
-                scroll_pos[1] += 1
-                player.coord[1] += 1    
-
+            scroll_pos[1] += 1
+            player.coord[1] += 1
         elif dir == "left":
-            if player.onscreen_coord[0] > free_center[0]:
-                player.coord[0] -= 1
-            else:
-                scroll_pos[0] -= 1
-                player.coord[0] -= 1
-
+            scroll_pos[0] -= 1
+            player.coord[0] -= 1
         elif dir == "right":
-            if player.onscreen_coord[0] < free_center[0] + free_center[2]-1:
-                player.coord[0] += 1
-            else:
-                scroll_pos[0] += 1
-                player.coord[0] += 1
+            scroll_pos[0] += 1
+            player.coord[0] += 1
         frame_delay = speed
 
 #Keybinds
