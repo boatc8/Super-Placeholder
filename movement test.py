@@ -10,13 +10,13 @@ import random
 #variables
 
 fps = 24
-speed = 8
+speed = 0
 frame_delay = 0
 scroll_pos = [0,0]
 screen_tile_res = [15,10]
 screen_res = [720,480]
 map_size = [64,64]
-player_spawn = [7,4]
+player_onscreen_spawn = [7,4]
 
 if screen_res[1]/screen_res[0] < 2/3:
     game_res = [screen_res[1]*3/2,screen_res[1]]
@@ -35,13 +35,13 @@ class tile():
         self.onscreen_pos = [i*self.size for i in self.onscreen_coord]
     def __init__(self,image,coord,size):
         self.image = image 
-        self.coord = coord
+        self.coord = coord.copy()
         self.size = size
         self.update()
 
 #methods
 
-def load_image(url="",scale=(tile_size,tile_size),transparent=False):
+def load_image(url="",transparent=False,scale=(tile_size,tile_size)):
     if transparent:
         return(pygame.transform.scale(pygame.image.load(url).convert_alpha(),scale))
     else:
@@ -63,17 +63,21 @@ def move_tick(dir):
 
     if frame_delay == 0:
         if dir == "up":
-            scroll_pos[1] -= 1
-            player.coord[1] -= 1
+            if player.onscreen_coord[1] == player_onscreen_spawn[1]:
+                scroll_pos[1] = max(scroll_pos[1]-1,0)
+            player.coord[1] = max(player.coord[1]-1,0)
         elif dir == "down":
-            scroll_pos[1] += 1
-            player.coord[1] += 1
+            if player.onscreen_coord[1] == player_onscreen_spawn[1]:
+                scroll_pos[1] = min(scroll_pos[1]+1,map_size[1]-screen_tile_res[1])
+            player.coord[1] = min(player.coord[1]+1,map_size[1]-1)
         elif dir == "left":
-            scroll_pos[0] -= 1
-            player.coord[0] -= 1
+            if player.onscreen_coord[0] == player_onscreen_spawn[0]:
+                scroll_pos[0] = max(scroll_pos[0]-1,0)
+            player.coord[0] = max(player.coord[0]-1,0)
         elif dir == "right":
-            scroll_pos[0] += 1
-            player.coord[0] += 1
+            if player.onscreen_coord[0] == player_onscreen_spawn[0]:
+                scroll_pos[0] = min(scroll_pos[0]+1,map_size[0]-screen_tile_res[0])
+            player.coord[0] = min(player.coord[0]+1,map_size[0]-1)
         frame_delay = speed
 
 #Keybinds
@@ -108,7 +112,7 @@ image_set = [load_image("assets/textures/tiles/"+i) for i in image_names]
 
 player_image = load_image("assets/textures/placeholders/rev.jpg")
 
-player = tile(player_image,player_spawn,tile_size)
+player = tile(player_image,[7,4],tile_size)
 
 #map generation
 
@@ -116,9 +120,13 @@ map = []
 for y in range(map_size[1]):
     for x in range(map_size[0]):
         image = random.choice(image_set)
-        map.append(tile(image,(x,y),tile_size))
+        map.append(tile(image,[x,y],tile_size))
 
 #loop init
+
+map[-1].image = load_image("assets/textures/CharacterSpriteSheet/WillemDafoeDONOTADDINTOGAME.png")
+
+print(map[-1].image)
 
 run = True
 while run:
